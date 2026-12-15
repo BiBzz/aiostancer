@@ -1,0 +1,97 @@
+[project]
+name = "aiostancer"
+version = "0.1.0"
+description = "Asynchronous, fully typed client for the Stancer payment API, on httpx2 and pydantic"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Alexandre BERREBI", email = "alexandre.berrebi@businessagile.eu" },
+]
+maintainers = [
+    { name = "Business Agile", email = "contact@businessagile.eu" },
+]
+requires-python = ">=3.12"
+keywords = ["stancer", "payment", "payments", "asyncio", "httpx", "pydantic", "sdk", "api"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Framework :: Pydantic :: 2",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx2>=2.16.0",
+    "pydantic>=2.14.1",
+    "pydantic-settings>=2.16.0",
+    "stamina>=26.1.0",
+    "whenever>=0.11.0",
+]
+
+[project.urls]
+Homepage = "https://aiostancer.businessagile.eu"
+Documentation = "https://aiostancer.businessagile.eu"
+Repository = "https://github.com/BiBzz/aiostancer"
+Issues = "https://github.com/BiBzz/aiostancer/issues"
+Changelog = "https://github.com/BiBzz/aiostancer/blob/development/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "mypy==2.4.0",
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+    "pyyaml==6.0.3",
+    "ruff==0.17.1",
+    "typer==0.27.3",
+]
+docs = ["zensical==0.0.71"]
+
+[tool.uv]
+exclude-newer = "2026-10-23T00:00:00Z"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.format]
+# ruff would format the snippet includes of the doc pages as Python
+exclude = ["docs/**"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/aiostancer/_operations/**/*.py" = ["E501"]
+"src/aiostancer/resources.py" = ["E501"]
+"src/aiostancer/types.py" = ["E501"]
+# the generators hold code templates, whose lines are those of the output
+"scripts/*.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests", "docs_src", "scripts"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["yaml"]
+ignore_missing_imports = true
+
+[build-system]
+requires = ["hatchling==1.32.4"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["specs", ".gitlab-ci.yml", "docs", "overrides", "mkdocs.yml"]

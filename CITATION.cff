@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use aiostancer in your work, please cite it as below.
+type: software
+title: aiostancer
+abstract: Asynchronous, fully typed client for the Stancer payment API, on httpx2 and pydantic.
+authors:
+  - given-names: Alexandre
+    family-names: BERREBI
+    email: alexandre.berrebi@businessagile.eu
+    affiliation: Business Agile
+    website: https://businessagile.eu/en/about
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+url: https://aiostancer.businessagile.eu
+repository-code: https://github.com/BiBzz/aiostancer
+keywords:
+  - stancer
+  - payment
+  - payments
+  - asyncio
+  - httpx
+  - pydantic
+  - sdk
+  - api

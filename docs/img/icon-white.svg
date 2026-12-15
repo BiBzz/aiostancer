@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="aiostancer">
+  <rect x="17" y="30" width="86" height="60" rx="9" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+  <line x1="17" y1="48" x2="103" y2="48" stroke="#ffffff" stroke-width="7"/>
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="39,70 51,81 81,59"/>
+  </g>
+</svg>

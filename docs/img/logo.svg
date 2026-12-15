@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 120" role="img" aria-label="aiostancer">
+  <rect x="18" y="28" width="86" height="60" rx="9" fill="none" stroke="#00897b" stroke-width="7" stroke-linejoin="round"/>
+  <line x1="18" y1="46" x2="104" y2="46" stroke="#00897b" stroke-width="7"/>
+  <g fill="none" stroke="#ffa000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="40,68 52,79 82,57"/>
+  </g>
+  <text x="128" y="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="700" fill="#ffa000">aio<tspan fill="#00897b">stancer</tspan></text>
+</svg>

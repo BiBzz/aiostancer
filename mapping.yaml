@@ -1,0 +1,53 @@
+# Overrides of the placement rules of scripts/objects.py, described in docs/architecture.md.
+
+# collection path (after /v2/) to its name on the client
+collections:
+  addresses: addresses
+  cards: cards
+  customers: customers
+  disbursements: disbursements
+  disputes: disputes
+  mandates: mandates
+  payment_intents: payment_intents
+  payments: payments
+  payouts: payouts
+  refunds: refunds
+  sepa: sepa_accounts
+  sepa/check: sepa_checks
+  webhooks: webhooks
+
+# collection path to its class name, where the singular of the collection is not right
+classes: {}
+
+# operationId to the member name, where the path word is not right
+members:
+  get_mandate_pdf_v2_mandates__id__pdf_get: download_pdf
+  generate_valid_check_iban_v2_sepa_check_generate_post: generate_iban
+
+# model field (generated class.wire name) to its Python name, where the wire
+# name is taken by an action or a sub-collection of the same object
+fields:
+  PaymentIntentOut.capture: auto_capture
+  PaymentOut.capture: auto_capture
+  PayoutOut.payments: payments_summary
+  PayoutOut.refunds: refunds_summary
+  PayoutOut.disputes: disputes_summary
+
+# generated enum name to its public name, where the operation name is not right
+enums:
+  ListPaymentsRequestOrder: SortOrder
+  ListPaymentsRequestField: PaymentSortField
+  ListPaymentIntentsRequestField: PaymentIntentSortField
+
+# operationId to the reason it is reachable only through stancer.raw
+raw_only:
+  list_payments_v2_checkout__get: deprecated
+  create_payment_v2_checkout__post: deprecated
+  get_payment_v2_checkout__id__get: deprecated
+  update_payment_v2_checkout__id__patch: deprecated
+  get_payment_refunds_v2_checkout__id__refunds_get: deprecated
+  get_payment_disputes_v2_checkout__id__disputes_get: deprecated
+  capture_payment_v2_checkout__id__capture_post: deprecated
+  refund_payment_v2_checkout__id__refund_post: deprecated
+  get_iban_only_v2_sepa_ibanonly__id__get: deprecated
+  create_iban_only_v2_sepa_ibanonly_post: deprecated

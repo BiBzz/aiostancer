@@ -20,7 +20,6 @@ from aiostancer.resources import (
 )
 from aiostancer.types import (
     CustomerIn,
-    Origin,
     PaymentIntentStatus,
     Subscription,
 )
@@ -43,8 +42,8 @@ INTENT = {
     "status": "authorized",
     "url": f"https://payment.stancer.com/{INTENT_ID}",
     "threeds": "auto",
-    "created_at": "2026-12-01T08:00:00Z",
-    "origin": 1,
+    "created_at": 1796112000,
+    "origin": "api",
     "customer": CUSTOMER_ID,
 }
 REFUND = {
@@ -61,7 +60,7 @@ PAYMENT = {
     "amount": 1999,
     "currency": "eur",
     "created": "2026-12-01T08:00:00Z",
-    "origin": 1,
+    "origin": "api",
 }
 
 
@@ -166,13 +165,11 @@ async def test_creating_returns_a_loaded_object_and_takes_references(
 async def test_a_renamed_field_keeps_its_name_as_an_argument(
     stancer: Stancer, recorder: Recorder
 ) -> None:
-    recorder.reply(body={**INTENT, "capture": False, "origin": 9})
+    recorder.reply(body={**INTENT, "capture": False})
 
     intent = await stancer.payment_intents.create(amount=1999, auto_capture=False)
 
     assert intent.auto_capture is False
-    assert intent.origin == 9
-    assert intent.origin is not Origin.VALUE_1
     assert recorder.body() == {"amount": 1999, "capture": False}
 
 

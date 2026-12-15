@@ -4,10 +4,10 @@ from __future__ import annotations
 from typing import Any
 
 from pydantic import Field
-from whenever import Date, Instant
+from whenever import Date
 
-from aiostancer._enums import OpenIntEnum, OpenStrEnum
-from aiostancer._models import StancerModel
+from aiostancer._enums import OpenStrEnum
+from aiostancer._models import StancerModel, Timestamp
 
 
 class AuthCode(OpenStrEnum):
@@ -99,17 +99,6 @@ class DisputeStatus(OpenStrEnum):
     LOST = "lost"
     OUT_OF_TIME = "out_of_time"
     NOT_CONTESTABLE = "not_contestable"
-
-
-class Origin(OpenIntEnum):
-    VALUE_1 = 1
-    VALUE_2 = 2
-    VALUE_3 = 3
-    VALUE_4 = 4
-    VALUE_5 = 5
-    VALUE_6 = 6
-    VALUE_7 = 7
-    VALUE_8 = 8
 
 
 class PaymentIntentSortField(OpenStrEnum):
@@ -205,6 +194,9 @@ class ThreeDSMode(OpenStrEnum):
     NONE = "none"
 
 
+type Origin = str
+
+
 class AddressOut(StancerModel):
     id: str
     line1: str | None = None
@@ -215,7 +207,7 @@ class AddressOut(StancerModel):
     state: str | None = None
     country: str
     metadata: Any = None
-    created_at: Instant
+    created_at: Timestamp
     deleted: bool
 
 
@@ -306,7 +298,7 @@ class CardOut(StancerModel):
     """
     Country of the card issuer
     """
-    created: Instant
+    created: Timestamp
     """
     Date of creation in Epoch timestamp
     """
@@ -405,7 +397,7 @@ class CustomerOut(StancerModel):
     """
     Country of the card issuer
     """
-    created: Instant
+    created: Timestamp
     """
     Unique id with unicity check
     """
@@ -502,12 +494,12 @@ class DisbursementOut(StancerModel):
     """
     Bank procession YYYY-MM-DD in epoch format
     """
-    date_disbursement: Instant | None = None
+    date_disbursement: Timestamp | None = None
     """
     Refund date in YYYY-MM-DD format
     """
     card: str
-    created: Instant
+    created: Timestamp
     """
     Date of creation in Epoch timestamp
     """
@@ -544,7 +536,7 @@ class DisputeOut(StancerModel):
     payment_intent: str | None = None
     payment: str
     response: str
-    created: Instant
+    created: Timestamp
     """
     Date of creation in Epoch timestamp
     """
@@ -569,9 +561,9 @@ class MandateOut(StancerModel):
     sepa: str | None = None
     customer: str | None = None
     rum: str | None = None
-    created_at: Instant
-    signed_at: Instant | None = None
-    deleted_at: Instant | None = None
+    created_at: Timestamp
+    signed_at: Timestamp | None = None
+    deleted_at: Timestamp | None = None
     upload_url: str | None = None
     sign_url: str | None = None
     url: str | None = None
@@ -613,7 +605,7 @@ class PaymentIntentOut(StancerModel):
     """
     threeds: ThreeDSMode
     return_url: str | None = None
-    created_at: Instant
+    created_at: Timestamp
     date_settlement: Date | None = None
     origin: Origin
     billing_address: str | None = None
@@ -643,7 +635,7 @@ class PaymentOut(StancerModel):
     """
     Capture status of the payment
     """
-    created: Instant
+    created: Timestamp
     """
     Date of creation in Epoch timestamp
     """
@@ -652,7 +644,7 @@ class PaymentOut(StancerModel):
     Currency in 3 digit format
     """
     customer: CustomerOut | None = None
-    date_paym: Instant | None = None
+    date_paym: Timestamp | None = None
     """
     Date of payment
     """
@@ -738,7 +730,7 @@ class PayoutOut(StancerModel):
     fees: int
     fees_vat: int
     status: PayoutStatusCode
-    date: Instant
+    date: Timestamp
     date_bank: Date | None = None
 
 
@@ -766,13 +758,13 @@ class RefundOut(StancerModel):
     """
     Bank procession YYYY-MM-DD in epoch format
     """
-    date_refund: Instant | None = None
+    date_refund: Timestamp | None = None
     """
     Refund date in YYYY-MM-DD format
     """
     payment_intent: str | None = None
     payment: str
-    created: Instant
+    created: Timestamp
     """
     Date of creation in Epoch timestamp
     """
@@ -847,7 +839,7 @@ class SepaCheckCreationOut(StancerModel):
 
 class SepaCheckOut(StancerModel):
     id: str
-    created: Instant
+    created: Timestamp
     """
     Date of creation in Epoch timestamp
     """
@@ -950,7 +942,7 @@ class SepaOut(StancerModel):
     """
     Bic
     """
-    created: Instant
+    created: Timestamp
     date_mandate: Date | None = None
     """
     Mandate date in YYYY-MM-DD format

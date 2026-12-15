@@ -39,6 +39,7 @@ BUILTIN_NAMES = {
     "Any",
     "Literal",
     "Instant",
+    "Timestamp",
     "Date",
     "list",
     "dict",
@@ -610,6 +611,7 @@ class Renderer:
             "",
             "from whenever import Date, Instant",
             "",
+            "from aiostancer._models import Timestamp",
             "from aiostancer._objects import Collection as _Collection, Ref as _Ref, "
             "Session as _Session, bind as _bind, identifier as _identifier, "
             "reference as _reference, required as _required, text as _text",

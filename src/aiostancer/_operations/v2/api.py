@@ -5,9 +5,10 @@ from collections.abc import AsyncIterator
 from typing import Any
 
 from pydantic import TypeAdapter
-from whenever import Date, Instant
+from whenever import Date
 
 from aiostancer._client import StancerClient, paginate
+from aiostancer._models import Timestamp
 from aiostancer._operations.v2.models import (
     AddressOut,
     AddressOutList,
@@ -166,7 +167,7 @@ class StancerV2API:
     async def list_customers(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         external_id: str | None = None,
         email: str | None = None,
         name: str | None = None,
@@ -197,7 +198,7 @@ class StancerV2API:
     async def list_customers_iter(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         external_id: str | None = None,
         email: str | None = None,
         name: str | None = None,
@@ -226,7 +227,7 @@ class StancerV2API:
     async def list_customers_all(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         external_id: str | None = None,
         email: str | None = None,
         name: str | None = None,
@@ -937,7 +938,7 @@ class StancerV2API:
         *,
         sepa: str,
         rum: str | None = None,
-        signed_at: Instant | None = None,
+        signed_at: Timestamp | None = None,
     ) -> MandateOut:
         """
         Create Mandate
@@ -981,7 +982,7 @@ class StancerV2API:
         id: str,
         rum: str | None = None,
         pdf: str | None = None,
-        signed_at: Instant | None = None,
+        signed_at: Timestamp | None = None,
     ) -> MandateOut:
         """
         Update Mandate
@@ -1009,8 +1010,8 @@ class StancerV2API:
     async def list_payments_v2_checkout_get(
         self,
         *,
-        created: Instant | None = None,
-        paid: Instant | None = None,
+        created: Timestamp | None = None,
+        paid: Timestamp | None = None,
         unique_id: str | None = None,
         order_id: str | None = None,
         card: str | None = None,
@@ -1048,8 +1049,8 @@ class StancerV2API:
     async def list_payments_v2_checkout_get_iter(
         self,
         *,
-        created: Instant | None = None,
-        paid: Instant | None = None,
+        created: Timestamp | None = None,
+        paid: Timestamp | None = None,
         unique_id: str | None = None,
         order_id: str | None = None,
         card: str | None = None,
@@ -1083,8 +1084,8 @@ class StancerV2API:
     async def list_payments_v2_checkout_get_all(
         self,
         *,
-        created: Instant | None = None,
-        paid: Instant | None = None,
+        created: Timestamp | None = None,
+        paid: Timestamp | None = None,
         unique_id: str | None = None,
         order_id: str | None = None,
         card: str | None = None,
@@ -1322,8 +1323,8 @@ class StancerV2API:
     async def list_payments(
         self,
         *,
-        created: Instant | None = None,
-        paid: Instant | None = None,
+        created: Timestamp | None = None,
+        paid: Timestamp | None = None,
         unique_id: str | None = None,
         order_id: str | None = None,
         card: str | None = None,
@@ -1359,8 +1360,8 @@ class StancerV2API:
     async def list_payments_iter(
         self,
         *,
-        created: Instant | None = None,
-        paid: Instant | None = None,
+        created: Timestamp | None = None,
+        paid: Timestamp | None = None,
         unique_id: str | None = None,
         order_id: str | None = None,
         card: str | None = None,
@@ -1394,8 +1395,8 @@ class StancerV2API:
     async def list_payments_all(
         self,
         *,
-        created: Instant | None = None,
-        paid: Instant | None = None,
+        created: Timestamp | None = None,
+        paid: Timestamp | None = None,
         unique_id: str | None = None,
         order_id: str | None = None,
         card: str | None = None,
@@ -1619,7 +1620,7 @@ class StancerV2API:
     async def list_payment_intents(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         order_id: str | None = None,
         card: str | None = None,
         sepa: str | None = None,
@@ -1650,7 +1651,7 @@ class StancerV2API:
     async def list_payment_intents_iter(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         order_id: str | None = None,
         card: str | None = None,
         sepa: str | None = None,
@@ -1679,7 +1680,7 @@ class StancerV2API:
     async def list_payment_intents_all(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         order_id: str | None = None,
         card: str | None = None,
         sepa: str | None = None,
@@ -2135,7 +2136,7 @@ class StancerV2API:
     async def list_disputes(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         start: int | None = None,
         limit: int | None = None,
     ) -> DisputeOutList:
@@ -2152,7 +2153,7 @@ class StancerV2API:
     async def list_disputes_iter(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         limit: int | None = None,
     ) -> AsyncIterator[DisputeOut]:
         """Iterate over every item of `list_disputes`, page after page."""
@@ -2167,7 +2168,7 @@ class StancerV2API:
     async def list_disputes_all(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         limit: int | None = None,
     ) -> list[DisputeOut]:
         """Every item of `list_disputes`, all pages read."""
@@ -2192,7 +2193,7 @@ class StancerV2API:
     async def list_payouts(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         payment: str | None = None,
         start: int | None = None,
         limit: int | None = None,
@@ -2215,7 +2216,7 @@ class StancerV2API:
     async def list_payouts_iter(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         payment: str | None = None,
         limit: int | None = None,
     ) -> AsyncIterator[PayoutOut]:
@@ -2233,7 +2234,7 @@ class StancerV2API:
     async def list_payouts_all(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         payment: str | None = None,
         limit: int | None = None,
     ) -> list[PayoutOut]:

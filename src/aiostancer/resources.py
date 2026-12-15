@@ -5,8 +5,9 @@ from collections.abc import AsyncIterator
 from functools import cached_property
 from typing import Any, Self
 
-from whenever import Date, Instant
+from whenever import Date
 
+from aiostancer._models import Timestamp
 from aiostancer._objects import Collection as _Collection
 from aiostancer._objects import Ref as _Ref
 from aiostancer._objects import Session as _Session
@@ -337,7 +338,7 @@ class CustomerCollection(_Collection["Customer"]):
     def filter(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         external_id: str | None = None,
         email: str | None = None,
         name: str | None = None,
@@ -503,7 +504,7 @@ class DisputeCollection(_Collection["Dispute"]):
     def filter(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
     ) -> DisputeCollection:
         """The same collection, narrowed to the items matching these criteria."""
         return self._narrowed(created=created)
@@ -546,7 +547,7 @@ class MandateRef(_Ref["Mandate"]):
         *,
         rum: str | None = None,
         pdf: str | None = None,
-        signed_at: Instant | None = None,
+        signed_at: Timestamp | None = None,
     ) -> Mandate:
         """
         Update Mandate
@@ -598,7 +599,7 @@ class MandateCollection(_Collection["Mandate"]):
         *,
         sepa: str | _Ref[Any],
         rum: str | None = None,
-        signed_at: Instant | None = None,
+        signed_at: Timestamp | None = None,
     ) -> Mandate:
         """
         Create Mandate
@@ -739,7 +740,7 @@ class PaymentIntentCollection(_Collection["PaymentIntent"]):
     def filter(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         order_id: str | None = None,
         card: str | _Ref[Any] | None = None,
         sepa: str | _Ref[Any] | None = None,
@@ -961,8 +962,8 @@ class PaymentCollection(_Collection["Payment"]):
     def filter(
         self,
         *,
-        created: Instant | None = None,
-        paid: Instant | None = None,
+        created: Timestamp | None = None,
+        paid: Timestamp | None = None,
         unique_id: str | None = None,
         order_id: str | None = None,
         card: str | _Ref[Any] | None = None,
@@ -1101,7 +1102,7 @@ class PayoutCollection(_Collection["Payout"]):
     def filter(
         self,
         *,
-        created: Instant | None = None,
+        created: Timestamp | None = None,
         payment: str | _Ref[Any] | None = None,
     ) -> PayoutCollection:
         """The same collection, narrowed to the items matching these criteria."""

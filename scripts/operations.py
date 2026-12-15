@@ -258,8 +258,8 @@ class Generator:
             return context
         if kind == "string":
             if schema.get("format") == "date-time":
-                self.module.uses.add("Instant")
-                return "Instant"
+                self.module.uses.add("Timestamp")
+                return "Timestamp"
             if schema.get("format") == "date":
                 self.module.uses.add("Date")
                 return "Date"
@@ -479,6 +479,11 @@ def load_spec() -> dict[str, Any]:
 def build(spec: dict[str, Any], mapping: dict[str, Any]) -> Module:
     module = Module(spec.get("info", {}).get("title", "Stancer API"))
     module.schemas = (spec.get("components") or {}).get("schemas", {})
+    overrides = dict(mapping.get("schemas") or {})
+    stale = sorted(set(overrides) - set(module.schemas))
+    if stale:
+        raise SystemExit(f"mapping.yaml schemas: no such schema {stale}")
+    module.schemas.update(overrides)
     module.field_names = dict(mapping.get("fields") or {})
     generator = Generator(module)
     found = [
@@ -592,7 +597,8 @@ def render_models(module: Module) -> str:
         "OpenIntEnum" if e.integer else "OpenStrEnum" for e in module.enums.values()
     }
     out.append(f"from aiostancer._enums import {', '.join(sorted(kinds))}")
-    out.append("from aiostancer._models import StancerModel")
+    models = ["StancerModel", *sorted(module.uses & {"Timestamp"})]
+    out.append(f"from aiostancer._models import {', '.join(models)}")
     out.append("")
     for enum in sorted(module.enums.values(), key=lambda e: e.name):
         base = "OpenIntEnum" if enum.integer else "OpenStrEnum"
@@ -772,6 +778,8 @@ def render_api(module: Module) -> str:
         out.append(f"from whenever import {', '.join(dates)}")
     out.append("")
     out.append("from aiostancer._client import StancerClient, paginate")
+    if "Timestamp" in module.uses:
+        out.append("from aiostancer._models import Timestamp")
     names = sorted(set(module.models) | set(module.enums) | set(module.aliases))
     out.append(f"from {MODELS_MODULE} import (")
     out += [f"    {name}," for name in names]

@@ -39,6 +39,13 @@ enums:
   ListPaymentsRequestField: PaymentSortField
   ListPaymentIntentsRequestField: PaymentIntentSortField
 
+# spec schema replaced where the live API answers otherwise (checked 2026-12-15)
+schemas:
+  Origin:
+    type: string
+    title: Origin
+    description: "Where the object was created, for example `api`."
+
 # operationId to the reason it is reachable only through stancer.raw
 raw_only:
   list_payments_v2_checkout__get: deprecated

@@ -57,6 +57,15 @@ Stancer reads the secret key as the user name of HTTP Basic authentication, with
 
 `scripts/fetch_specs.sh` downloads `https://docs.stancer.com/api/openapi.json` with curl into `specs/openapi.json`, checks it is an OpenAPI document, then regenerates.
 
+## Where the live API differs from the spec
+
+Checked against the test API on 2026-12-15:
+
+- date-time fields arrive as Unix timestamps, not ISO 8601 strings, so they are typed `Timestamp`, an `Instant` that accepts both forms;
+- `origin` is a string such as `api`, not the integer enum the spec declares; the `schemas` section of `mapping.yaml` replaces the spec schema.
+
+Every such fix goes through `mapping.yaml` or `Timestamp`, never through an edit of `specs/openapi.json`, so that a refreshed spec keeps them.
+
 ## Retries
 
 Idempotent methods are retried on `429`, `502`, `503`, `504` and transport errors, timeouts included; a `POST` only on `429`, `503` or a connection that never opened.

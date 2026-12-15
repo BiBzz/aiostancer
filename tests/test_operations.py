@@ -11,7 +11,6 @@ from aiostancer._client import StancerClient
 from aiostancer._operations.v2 import (
     Currency,
     CustomerOut,
-    Origin,
     PaymentIntentOut,
     PaymentIntentStatus,
     StancerV2API,
@@ -55,8 +54,8 @@ async def test_a_call_maps_arguments_and_parses_the_response(
             "status": "require_payment_method",
             "url": "https://payment.stancer.com/pi_yWYfCSzsUUhr9KwMv7vuLZHX",
             "threeds": "auto",
-            "created_at": "2026-12-01T08:00:00Z",
-            "origin": 1,
+            "created_at": 1796112000,
+            "origin": "api",
             "capture": False,
         }
     )
@@ -69,7 +68,7 @@ async def test_a_call_maps_arguments_and_parses_the_response(
     assert result.status is PaymentIntentStatus.REQUIRE_PAYMENT_METHOD
     assert result.created_at == Instant.from_utc(2026, 12, 1, 8)
     assert result.auto_capture is False
-    assert result.origin is Origin.VALUE_1
+    assert result.origin == "api"
     assert recorder.requests[0].method == "POST"
     assert recorder.requests[0].url.path == "/v2/payment_intents/"
     assert recorder.body() == {"amount": 1999, "currency": "eur", "capture": False}

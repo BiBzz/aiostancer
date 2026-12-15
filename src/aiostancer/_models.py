@@ -1,6 +1,17 @@
-from typing import Any
+from typing import Annotated, Any
 
-from pydantic import BaseModel, ConfigDict, PrivateAttr
+from pydantic import BaseModel, BeforeValidator, ConfigDict, PrivateAttr
+from whenever import Instant
+
+
+def _from_epoch(value: object) -> object:
+    # The live API sends date-time fields as Unix timestamps, not the spec's ISO 8601.
+    if isinstance(value, int) and not isinstance(value, bool):
+        return Instant.from_timestamp(value)
+    return value
+
+
+type Timestamp = Annotated[Instant, BeforeValidator(_from_epoch)]
 
 
 class StancerModel(BaseModel):
